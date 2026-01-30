@@ -27,3 +27,44 @@ After researching about why this could be the case, I came to the understanding 
 **Outcomes:**
 
 This seemed like a pretty obvious comparison, even to me. I just wanted to see how extreme the performance gap is though, and the results show that the gap is pretty large. 
+
+
+
+
+## Experiment 2:
+
+Seeing the increase in performance in the modified Logistic Regression made me wonder why that happened. I want to test my initial conclusion of it being a coincidence. This time, I use the mobile price classification dataset with several more features. I will test the addition / removal of the features that are irrelevant.
+
+**Outcomes:**
+
+This time, the action of adding an irrelevant feature produced varied results. Some changes made both models increase in accuracy, some made both decrease in accuracy, and some made them have differing actions. Here is an example of each:
+
+**Format:** Feature name: Softmax with feature, logistic with feature / softmax without feature, logistic without feature.
+
+Base: 0.96, 0.81
+
+**Both increase in accuracy:**
+
+three_g:     0.96, 0.81 / 0.965, 0.815
+
+**Both decrease in accuracy:**
+
+mobile_wt:   0.96, 0.81 / 0.9475, 0.8025
+
+**Different actions:**
+
+clock_speed: 0.96, 0.81 / 0.96, 0.8275
+m_dep:       0.96, 0.81 / 0.9575, 0.82
+
+
+Some important takeaways:
+
+- Features with low correlation, such as mobile_wt (-0.03), can have a negative impact when you remove them, suggesting hidden interactions
+
+- Some features increase accuracy or cause different actions, suggesting they were noise
+
+***Important:***
+
+Trying a different random state (4 instead of 1234), produced opposing results for the removal / addition for m_dep: 0.955, 0.8425 / 0.9625, 0.8375. This shows how the previous accuracy tuning I was doing earlier was overfitting, as the opposite effect occurred with a different set of random samples.
+
+*One-line summary:* Tiny accuracy gains are likely just tweaks to the model for the current subset.
